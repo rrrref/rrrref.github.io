@@ -215,3 +215,15 @@
   background-color: #fff;
   border-radius: 6px;
 }
+
+/* Example explanations: plain, no yellow box */
+.note {
+  border-left: none;
+  background-color: transparent;
+  padding: 0;
+  margin: 8px 0 20px 0;
+}
+
+.note img {
+  background-color: transparent;
+}
