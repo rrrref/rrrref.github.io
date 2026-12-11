@@ -1,0 +1,98 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>∃99 | Seohyeon Chang</title>
+  <meta name="author" content="Seohyeon Chang">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" href="../images/favicon/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" type="text/css" href="../stylesheet.css">
+  <link rel="stylesheet" type="text/css" href="problem.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+
+<body>
+  <div class="prob-page">
+
+    <p class="crumb"><a href="../index.html">&larr; Seohyeon Chang</a> &nbsp;/&nbsp; Problem Setting</p>
+
+    <div class="prob-head">
+      <p class="prob-contest">
+        <span class="contest-chip" style="background-color:#f6d5d9;">KCPC 2025</span>
+        Korea University Programming Contest &middot; Prelim B
+      </p>
+      <h1 class="prob-title">$\exists99$</h1>
+      <p class="prob-meta">
+        <span>Time limit <b>1 s</b></span>
+        <span>Memory limit <b>1024 MB</b></span>
+        <span>BOJ <b>#35144</b></span>
+        <span><b>Special judge</b></span>
+      </p>
+    </div>
+
+    <h2>Problem</h2>
+<p><a href="https://www.acmicpc.net/user/foxpython">Sejin(foxpython)</a> has a wicked plan to revive the MatKor Cup, which has been lost to history.</p>
+<p>As a geometry whiz, Sejin was inspired by the old MatKor Cup problems <a href="https://www.acmicpc.net/problem/27302">What if you drop an egg?</a> and <a href="https://www.acmicpc.net/problem/27303">What if you make money with eggs?</a> and came up with a new problem.</p>
+<p>However, deciding that it was still too early to revive the MatKor Cup, Sejin submitted this problem to the KCPC 2025 preliminaries.</p>
+<p>Sejin has two circular eggs $A$ and $B$ with radii $a$ and $b$, respectively. He now prepares another circular egg $C$ and wants to build Sejin&rsquo;s three-egg tree, or <strong>Se-egg tri</strong> for short.</p>
+<ul>
+<li>First place eggs $A$ and $B$ on a smooth, flat floor shaped like a number line so that they are tangent to each other. Let the segment whose endpoints are the centers of $A$ and $B$ be $l_{AB}:=\overline{O_AO_B}$.</li>
+<li>We say that egg $C$ <strong>does not fall</strong> when it is placed so that it is tangent to both eggs on the floor and satisfies the following condition.
+<ul>
+<li>Let $l_C$ be the perpendicular dropped from the center of $C$ toward the floor. Then $l_{AB}$ and $l_C$ must intersect, and an intersection at an endpoint of the segment is also considered an intersection.</li>
+</ul>
+</li>
+</ul>
+<p style="text-align: center;"><img alt="" src="https://upload.acmicpc.net/5bd20f39-108e-4db2-9aea-9172982b6259/-/crop/1426x1630/0,0/-/preview/" style="width: 400px; max-width: 100%;" /></p>
+<p>Sejin wants to prepare egg $C$ as large as possible while still making sure that it <strong>does not fall</strong>. Letting the radius of egg $C$ be $c$, find the maximum possible value of $c$ for which the egg <strong>does not fall</strong>. The radius of an egg must be a real number bigger than $0$.</p>
+
+    <h2>Input</h2>
+<p>On the first line, integers $a,b(1\le a,b\le 1\, 000)$ denoting the radii of eggs $A$ and $B$ are given separated by spaces.</p>
+
+    <h2>Output</h2>
+<p>On the first line, output the answer as follows.</p>
+<ul>
+<li>If every egg with radius greater than $0$ does not fall output <code>INF</code>.</li>
+<li>Otherwise if the maximum value of $c$ does not exist output <code>NO</code>.</li>
+<li>If the maximum value of $c$ is irrational, output that value. In this case, an absolute or relative error up to $10^{-6}$ is allowed.</li>
+<li>If the maximum value of $c$ is rational and can be written as $\frac{p}{q} (p,q&gt;0$; $\gcd\left( p,q \right) =1)$ then output the integers $p$ and $q$ separated by spaces.</li>
+</ul>
+
+    <h2>Examples</h2>
+    <div class="sample">
+      <div class="sample-box">
+        <div class="sample-label">Input 1</div>
+<pre>2 3</pre>
+      </div>
+      <div class="sample-box">
+        <div class="sample-label">Output 1</div>
+<pre>4 1</pre>
+      </div>
+    </div>
+    <div class="sample">
+      <div class="sample-box">
+        <div class="sample-label">Input 2</div>
+<pre>659 707</pre>
+      </div>
+      <div class="sample-box">
+        <div class="sample-label">Output 2</div>
+<pre>434281 48</pre>
+      </div>
+    </div>
+
+    <h2>Notes</h2>
+<p>The title for this problem was suggested by <a href="https://www.acmicpc.net/user/foxpython">foxpython</a>, but surprisingly, he is not the one who came up with the problem itself.</p>
+
+    <div class="submit-bar">
+      <a class="submit-btn" href="https://www.acmicpc.net/problem/35144">Submit on Baekjoon &rarr;</a>
+      <span class="credits">
+        Author: Seohyeon Chang (<a href="https://www.acmicpc.net/user/austin0817">austin0817</a>) &nbsp;&middot;&nbsp; Translated by foxpython
+      </span>
+    </div>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Try-rotation | Seohyeon Chang</title>
+  <meta name="author" content="Seohyeon Chang">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" href="../images/favicon/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" type="text/css" href="../stylesheet.css">
+  <link rel="stylesheet" type="text/css" href="problem.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+
+<body>
+  <div class="prob-page">
+
+    <p class="crumb"><a href="../index.html">&larr; Seohyeon Chang</a> &nbsp;/&nbsp; Problem Setting</p>
+
+    <div class="prob-head">
+      <p class="prob-contest">
+        <span class="contest-chip" style="background-color:#f6d5d9;">KCPC 2025</span>
+        Korea University Programming Contest &middot; Div. 1 E
+      </p>
+      <h1 class="prob-title">Try-rotation</h1>
+      <p class="prob-meta">
+        <span>Time limit <b>2 s</b></span>
+        <span>Memory limit <b>1024 MB</b></span>
+        <span>BOJ <b>#35158</b></span>
+      </p>
+    </div>
+
+    <h2>Problem</h2>
+    <p>In a $3$-dimensional space, there is a point $\left( x_0,y_0,z_0 \right)$.</p>
+    <p>For this point, the following operations can be applied.</p>
+    <ul class="op-list">
+      <li>Rotation about the $x$-axis (<code>X</code>) : $\left( x,y,z \right)\mapsto\left( x,-z,y \right)$</li>
+      <li>Rotation about the $y$-axis (<code>Y</code>) : $\left( x,y,z \right)\mapsto\left( z,y,-x \right)$</li>
+      <li>Rotation about the $z$-axis (<code>Z</code>) : $\left( x,y,z \right)\mapsto\left( -y,x,z \right)$</li>
+      <li>Reflection across the $x$-axis (<code>XX</code>) : $\left( x,y,z \right)\mapsto\left( x,-y,-z \right)$</li>
+      <li>Reflection across the $y$-axis (<code>YY</code>) : $\left( x,y,z \right)\mapsto\left( -x,y,-z \right)$</li>
+      <li>Reflection across the $z$-axis (<code>ZZ</code>) : $\left( x,y,z \right)\mapsto\left( -x,-y,z \right)$</li>
+      <li>Reflection across the $xy$-plane (<code>XY</code> or <code>YX</code>) : $\left( x,y,z \right)\mapsto\left( x,y,-z \right)$</li>
+      <li>Reflection across the $yz$-plane (<code>YZ</code> or <code>ZY</code>) : $\left( x,y,z \right)\mapsto\left( -x,y,z \right)$</li>
+      <li>Reflection across the $xz$-plane (<code>ZX</code> or <code>XZ</code>) : $\left( x,y,z \right)\mapsto\left( x,-y,z \right)$</li>
+    </ul>
+    <p>Seohyun has a string $S$ consisting of <code>X</code>, <code>Y</code>, and <code>Z</code>. He wants to interpret the substring $S\left[ l\ldots r \right]$ as a sequence of consecutive operations from the $l$-th character to the $r$-th character. Here, he may treat a single character as one operation or two adjacent characters as one operation. It is far too obvious to Seohyun that the number of ways to parse the operations is a Fibonacci number. Then, when the parsed operations are applied from left to right to the given point $\left( x_0,y_0,z_0 \right)$, he wants to know how many distinct coordinates the point can end up at.</p>
+    <p>To be more specific, process $Q$ queries independently. That is, for every query, the initial position of the point starts at $\left( x_0,y_0,z_0 \right)$.</p>
+    <ul>
+      <li>$l$ $r$: When interpreting $S\left[ l\ldots r \right]$ as a sequence of consecutive operations, output the number of distinct coordinates where $\left( x_0,y_0,z_0 \right)$ can end up.</li>
+    </ul>
+
+    <h2>Input</h2>
+    <p>On the first line, three integers $x_0,y_0,z_0\ (-3\le x_0,y_0,z_0\le 3)$ denoting the initial coordinates of the point are given separated by spaces.</p>
+    <p>On the second line, a string $S\ (1\le\lvert S\rvert\le 100\,000)$ consisting only of <code>X</code>, <code>Y</code>, and <code>Z</code> is given.</p>
+    <p>On the third line, the number of queries $Q\ (1\le Q\le 100\,000)$ is given.</p>
+    <p>From the fourth line over the next $Q$ lines, integers $l_i,r_i\ (1\le l_i\le r_i\le\lvert S\rvert)$ denoting the $i$-th query are given separated by spaces.</p>
+
+    <h2>Output</h2>
+    <p>From the first line over the next $Q$ lines, output the answer for each query.</p>
+
+    <h2>Examples</h2>
+    <div class="sample">
+      <div class="sample-box">
+        <div class="sample-label">Input 1</div>
+<pre>1 1 -1
+XXY
+2
+1 3
+2 3</pre>
+      </div>
+      <div class="sample-box">
+        <div class="sample-label">Output 1</div>
+<pre>2
+2</pre>
+      </div>
+    </div>
+    <div class="note">
+      <p>For query $1$ the string <code>XXY</code> can be parsed in three ways as $[$<code>X</code>, <code>X</code>, <code>Y</code>$]$, $[$<code>X</code>, <code>XY</code>$]$, $[$<code>XX</code>, <code>Y</code>$]$. Applying each of them to $\left( 1,1,-1 \right)$ results in $\left( 1,-1,-1 \right)$, $\left( 1,1,-1 \right)$, and $\left( 1,-1,-1 \right)$, so the point can end up at two distinct coordinates.</p>
+      <p>For query $2$ the string <code>XY</code> can be parsed in two ways as $[$<code>X</code>, <code>Y</code>$]$, $[$<code>XY</code>$]$. Applying each of them to $\left( 1,1,-1 \right)$ results in $\left( 1,1,-1 \right)$ and $\left( 1,1,1 \right)$, so the point can end up at two distinct coordinates.</p>
+    </div>
+
+    <div class="sample">
+      <div class="sample-box">
+        <div class="sample-label">Input 2</div>
+<pre>1 2 3
+XYZZYXXXXXZ
+5
+1 3
+2 5
+1 6
+1 11
+6 10</pre>
+      </div>
+      <div class="sample-box">
+        <div class="sample-label">Output 2</div>
+<pre>3
+4
+8
+13
+1</pre>
+      </div>
+    </div>
+
+    <div class="submit-bar">
+      <a class="submit-btn" href="https://www.acmicpc.net/problem/35158">Submit on Baekjoon &rarr;</a>
+      <span class="credits">
+        Author: Seohyeon Chang (<a href="https://www.acmicpc.net/user/austin0817">austin0817</a>)
+        &nbsp;&middot;&nbsp; Translated by foxpython
+      </span>
+    </div>
+
+  </div>
+</body>
+</html>

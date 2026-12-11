@@ -1,0 +1,83 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Knightmare | Seohyeon Chang</title>
+  <meta name="author" content="Seohyeon Chang">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" href="../images/favicon/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" type="text/css" href="../stylesheet.css">
+  <link rel="stylesheet" type="text/css" href="problem.css">
+  <script>
+    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+</head>
+
+<body>
+  <div class="prob-page">
+
+    <p class="crumb"><a href="../index.html">&larr; Seohyeon Chang</a> &nbsp;/&nbsp; Problem Setting</p>
+
+    <div class="prob-head">
+      <p class="prob-contest">
+        <span class="contest-chip" style="background-color:#f6d5d9;">KCPC 2025</span>
+        Korea University Programming Contest &middot; Div. 1 G
+      </p>
+      <h1 class="prob-title">Knightmare</h1>
+      <p class="prob-meta">
+        <span>Time limit <b>1 s</b></span>
+        <span>Memory limit <b>1024 MB</b></span>
+        <span>BOJ <b>#35163</b></span>
+      </p>
+    </div>
+
+    <h2>Problem</h2>
+<p>Seohyun hates the night and prefers the day, but he got angry because the KCPC reviewers are mostly active at night.</p>
+<p>The knight on Seohyun&rsquo;s chessboard made him think of the night, so he decided to block its movement out of spite. In one move, a knight can move to a square that is $2$ cells horizontally and $1$ cell vertically away or $1$ cell horizontally and $2$ cells vertically away. Seohyun plans to place obstacles to block the knight&rsquo;s movement. The knight cannot move onto a square with an obstacle.</p>
+<p>More specifically, the knight is currently at $\left( 0,0 \right)$ on an infinite chessboard and wants to end up at $\left( x,y \right)$. Seohyun wants to place some obstacles so that the minimum number of moves needed to reach $\left( x,y \right)$ becomes larger than it was before placing obstacles. Obstacles cannot be placed at $\left( 0,0 \right)$ or $\left( x,y \right)$, and if it becomes impossible to reach $\left( x,y \right)$ in any finite number of moves with $0$ or more moves allowed, then we define the minimum number of moves to be $10^{20\, 070\, 817}$. Before placing obstacles, the knight can reach every square of the chessboard in some finite number of moves at least $0$.</p>
+<p>Given the destination $\left( x,y \right)$ on the chessboard, find the minimum number of obstacles Seohyun must place to satisfy the rule.</p>
+
+    <h2>Input</h2>
+<p>On the first line, the number of test cases $T(1\le T\le 100\, 000)$ is given.</p>
+<p>From the second line over the next $T$ lines for each test case, two integers $x,y(-10^{18}\le x,y\le 10^{18})$ denoting the destination are given separated by spaces.</p>
+
+    <h2>Output</h2>
+<p>From the first line over the next $T$ lines, for each test case, output the minimum number of obstacles Seohyun must place. If it is impossible to place obstacles to satisfy the condition, output <code>-1</code> instead.</p>
+
+    <h2>Examples</h2>
+    <div class="sample">
+      <div class="sample-box">
+        <div class="sample-label">Input 1</div>
+<pre>3
+1 1
+2 3
+0 0</pre>
+      </div>
+      <div class="sample-box">
+        <div class="sample-label">Output 1</div>
+<pre>2
+5
+-1</pre>
+      </div>
+    </div>
+    <div class="note">
+<p>For $\left( 1,1 \right)$, if we block $\left( -1,2 \right)$ and $\left( 2,-1 \right)$ then the minimum number of moves increases from $2$ to $4$.</p>
+<p style="text-align: center;"><img alt="" src="https://upload.acmicpc.net/c66839d6-666d-45d1-9055-fdb7dc75721e/-/preview/" style="width: 300px; max-width: 100%;" /></p>
+<p>For $\left( 2,3 \right)$, if we block $\left( 2,-1 \right)$, $\left( 2,1 \right)$, $\left( 1,2 \right)$, $\left( -1,2 \right)$, and $\left( -2,1 \right)$ then the minimum number of moves increases from $3$ to $5$.</p>
+<p style="text-align: center;"><img alt="" src="https://upload.acmicpc.net/23915be4-aa0a-4950-ae50-94288502c3a5/-/preview/" style="width: 300px; max-width: 100%;" /></p>
+    </div>
+
+    <h2>Notes</h2>
+<p>$20\, 070\, 817$ comes from the problemsetter <code>austin0817</code>&rsquo;s birthday.</p>
+
+    <div class="submit-bar">
+      <a class="submit-btn" href="https://www.acmicpc.net/problem/35163">Submit on Baekjoon &rarr;</a>
+      <span class="credits">
+        Author: Seohyeon Chang (<a href="https://www.acmicpc.net/user/austin0817">austin0817</a>) &nbsp;&middot;&nbsp; Translated by foxpython
+      </span>
+    </div>
+
+  </div>
+</body>
+</html>

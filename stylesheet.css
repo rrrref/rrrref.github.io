@@ -140,3 +140,51 @@ span.highlight {
     display: inline-block;
     border-radius: 10px;
 }
+
+/* Problem Setting section */
+.contest-box {
+  display: inline-block;
+  width: 120px;
+  padding: 18px 8px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.contest-name {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.contest-year {
+  font-size: 13px;
+  color: #555;
+}
+
+ul.prob-list {
+  list-style: none;
+  margin: 8px 0 0 0;
+  padding: 0;
+}
+
+ul.prob-list li {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.prob-tag {
+  display: inline-block;
+  min-width: 78px;
+  margin-right: 10px;
+  padding: 1px 8px;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+  color: #555;
+  font-size: 12px;
+  text-align: center;
+}
+
+.prob-ko {
+  color: #888;
+  font-size: 13px;
+  margin-left: 4px;
+}
