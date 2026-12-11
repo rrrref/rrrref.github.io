@@ -188,3 +188,19 @@ ul.prob-list li {
   font-size: 13px;
   margin-left: 4px;
 }
+/* Research entries: stack picture above text on small screens */
+@media (max-width: 600px) {
+  .research-table td {
+    display: block;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  .research-table td:first-child {
+    padding-bottom: 0 !important;
+  }
+
+  .research-table .one {
+    margin: 0 auto;
+  }
+}
