@@ -194,3 +194,24 @@
   width: 70px;
   text-align: center;
 }
+
+/* Example explanations that are only a picture: no yellow box */
+.note-figure {
+  margin: 4px 0 20px 0;
+  text-align: center;
+}
+
+.note-figure p {
+  margin: 0;
+}
+
+.note-figure img {
+  width: 420px !important;
+  max-width: 100%;
+}
+
+/* Pictures inside a text explanation sit on white, not yellow */
+.note img {
+  background-color: #fff;
+  border-radius: 6px;
+}
